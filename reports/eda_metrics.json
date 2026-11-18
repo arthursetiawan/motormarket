@@ -1,0 +1,11 @@
+{
+  "n_auctions": 2000,
+  "sell_through_rate": 0.276,
+  "reserve_not_met_count": 1026,
+  "reserve_not_met_rate": 0.513,
+  "ended_no_bid_count": 422,
+  "ended_no_bid_rate": 0.211,
+  "median_bid_count": 5.0,
+  "median_time_to_first_bid_hours": 36.02,
+  "high_reserve_stretch_fail_rate": 0.735
+}

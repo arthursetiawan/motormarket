@@ -6,6 +6,16 @@
 
 **Portfolio highlights:** Django + Channels, image uploads/thumbnails, sklearn price intelligence, surat/trust checks, fleet packs, Docker Compose (Postgres + Redis), optional React scaffold under `frontend/`.
 
+## Business outcome
+
+**Problem:** Timed motorcycle auctions fail when reserve is set above what bidders will pay, or when listings lack trust (thin photos, surat gaps) so nobody places the first bid.
+
+**What we ship:** Live auction context on listing cards (status, high bid, time left) plus DS iter 2 artifacts — [`docs/problem.md`](docs/problem.md), synthetic auction EDA ([`reports/eda_summary.md`](reports/eda_summary.md)), and a rules-based **listing quality / reserve hint** ([`docs/listing_quality.md`](docs/listing_quality.md), `ml/listing_quality.py`).
+
+**KPIs tracked (synthetic baseline):** sell-through rate, reserve-not-met rate, median time-to-first-bid. Regenerate: `python -m ml.eda_auctions`.
+
+**Recruiter hook:** Open the [static demo](https://arthursetiawan.github.io/motormarket/) or local `/market/` — see auction state without guessing from a static price alone.
+
 ## Architecture
 
 ```text
