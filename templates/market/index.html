@@ -88,7 +88,17 @@
     {% endif %}
     <h2 class="card-title"><a href="{% url 'motorcycle_detail' m.pk %}">{{ m.title }}</a></h2>
     <p class="meta">{{ m.make }} {{ m.model_name }} · {{ m.city }} · {{ m.mileage_km|default:0 }} km</p>
-    <p class="price">{{ m.start_price|currency_idr }}</p>
+    <p class="meta auction-meta" data-auction-status="{{ m.auction_status }}">
+      <span class="badge badge-auction">{{ m.get_auction_status_display }}</span>
+      {% if m.ends_at %}<span class="badge badge-ending">{{ m.ends_at|auction_countdown }}</span>{% endif %}
+    </p>
+    <p class="price">
+      {% if m.current_bid_amount %}
+      <span class="price-label">Tawaran tertinggi</span>{{ m.current_bid_amount|currency_idr }}
+      {% else %}
+      <span class="price-label">Harga awal</span>{{ m.start_price|currency_idr }}
+      {% endif %}
+    </p>
     {% if m.prediction %}
     <p class="meta">Estimasi {{ m.prediction.predicted_price|currency_idr }}</p>
     {% endif %}

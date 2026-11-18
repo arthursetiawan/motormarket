@@ -112,6 +112,13 @@ def sentiment_name(value):
 
 
 @register.filter
+def auction_countdown(ends_at):
+    from market.services.auction import auction_countdown_label
+
+    return auction_countdown_label(ends_at)
+
+
+@register.filter
 def stars(value):
     """Render 1–5 score as ★/☆ string."""
     try:

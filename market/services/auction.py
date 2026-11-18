@@ -29,6 +29,24 @@ def round_money(value: Decimal) -> Decimal:
     return Decimal(value).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
 
 
+def auction_countdown_label(ends_at) -> str:
+    """Human-readable time left for listing cards (Bahasa-first)."""
+    if ends_at is None:
+        return "Tanpa batas waktu"
+    remaining = ends_at - timezone.now()
+    secs = int(remaining.total_seconds())
+    if secs <= 0:
+        return "Berakhir"
+    if secs < 3600:
+        mins = max(1, secs // 60)
+        return f"±{mins} menit lagi"
+    if secs < 86400:
+        hours = max(1, secs // 3600)
+        return f"±{hours} jam lagi"
+    days = max(1, secs // 86400)
+    return f"±{days} hari lagi"
+
+
 def current_high_bid(motorcycle: Motorcycle) -> Optional[Bid]:
     return motorcycle.bids.order_by("-amount", "-created_at").first()
 

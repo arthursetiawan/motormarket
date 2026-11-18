@@ -2,6 +2,8 @@
 
 **NegoMotor** — jual-beli & lelang motor bekas di Indonesia. Django backend with server-rendered listings, realtime bids (Channels), REST API, and a tabular ML pipeline for sold-price estimates. Django package paths remain `motormarket/` / `market/`.
 
+**Program charter:** [`CHARTER.md`](CHARTER.md) (business idea, north star, non-goals) · **Run locally / demo:** [`docs/RUNBOOK.md`](docs/RUNBOOK.md) · **Recruiter demo:** https://arthursetiawan.github.io/motormarket/
+
 **Portfolio highlights:** Django + Channels, image uploads/thumbnails, sklearn price intelligence, surat/trust checks, fleet packs, Docker Compose (Postgres + Redis), optional React scaffold under `frontend/`.
 
 ## Architecture

@@ -6,7 +6,7 @@ from channels.layers import get_channel_layer
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import DecimalField, OuterRef, Q, Subquery
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -84,7 +84,16 @@ def _require_complete_kyc(request):
 
 
 def index(request):
-    qs = _live_qs().order_by("-created_at")
+    high_bid_subq = (
+        Bid.objects.filter(motorcycle_id=OuterRef("pk"))
+        .order_by("-amount", "-created_at")
+        .values("amount")[:1]
+    )
+    qs = (
+        _live_qs()
+        .annotate(current_bid_amount=Subquery(high_bid_subq, output_field=DecimalField()))
+        .order_by("-created_at")
+    )
 
     make = request.GET.get("make")
     year = request.GET.get("year")
